@@ -10,13 +10,11 @@ Authors@R: c(
     ),
     person("Salvatore", "Milite", role=c("ctb"), email="militesalvatore@gmail.com")
     )
-Description: The easypar package makes it easy to implement parallel computations in R.
-  To use this package, you need to have a function that 
-  carries out your desired computation. easypar will take care of the
-  burden of turning that function into a runnable parallel piece
-  of code, offering a soilution based on the foreach and doParallel
-  paradigms for parallel computing, or generating array jobs for the popular LSF 
-  workload for distributed high performance computing.  
+Description: easypar runs repeated calls to an R function in parallel across a
+    collection of inputs. It supports local execution with the foreach and
+    doParallel backends and can generate array jobs for cluster execution. This
+    lets users run the same analysis function across many samples or parameter
+    settings using a local machine or a computing cluster.
 License: GPL (>= 3)
 Encoding: UTF-8
 LazyData: true
