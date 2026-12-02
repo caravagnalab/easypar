@@ -13,3 +13,6 @@
 ^\.github$
 ^LICENSE\.md$
 ^codecov\.yml$
+^_site$
+^\.ci-library$
+^_ci-check$

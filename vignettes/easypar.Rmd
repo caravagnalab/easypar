@@ -63,11 +63,11 @@ f = function(x)
 f(3)
 ```
 
-**Input(s).** We want to run `f` on 4 inputs (random univariate numbers). We store them in a list where each position is a full set of parameters that we want to pass to each calls to `f` (list of lists), named according to the actual parameter names.
+**Input(s).** We want to run `f` on two inputs (random univariate numbers). We store them in a list where each position is a full set of parameters that we want to pass to each calls to `f` (list of lists), named according to the actual parameter names.
 
 
 ```{r}
-inputs = lapply(runif(4), list)
+inputs = lapply(runif(2), list)
 print(inputs)
 ```
 
@@ -116,17 +116,17 @@ easypar::run(FUN = f, PARAMS = inputs, parallel = TRUE)
 ## Errors handling
 
 ```{r}
-# Hopefully r will crash at least once but not all calls
-f = function(x) 
+# Use inputs that produce both successes and errors.
+f = function(x)
 {
-  if(runif(1) > .5) stop("Boom!!")
-  
+  if(x < 0) stop("Negative input")
   "Ok"
 }
 
-# Restore parallel and run
+# Restore parallel execution and keep errors so they can be inspected.
 options(easypar.parallel = TRUE)
-runs = easypar::run(FUN = f, PARAMS = inputs, parallel = TRUE, outfile = NULL)
+runs = easypar::run(FUN = f, PARAMS = lapply(c(-1, 1), list),
+                    parallel = TRUE, outfile = NULL, filter_errors = FALSE)
 
 # inspect and filter function
 numErrors(runs)

@@ -40,7 +40,7 @@
 #' dummy_fun = function(x) {x}
 #'
 #' # Parameters
-#' dummy_params = lapply(1:5, list)
+#' dummy_params = lapply(1:2, list)
 #'
 #' # Default run: parallel, silent, output to screen
 #' run(dummy_fun, dummy_params)

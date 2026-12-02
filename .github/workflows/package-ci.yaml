@@ -1,0 +1,46 @@
+name: Package CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: rocker/verse:4.5.0@sha256:88ed521e3e67fce4044c19b0e44341c19a60ffe13b470825e3da577ea58533fe
+    env:
+      GITHUB_PAT: ${{ github.token }}
+      R_LIBS_USER: ${{ github.workspace }}/.ci-library
+    steps:
+      - uses: actions/checkout@v4
+      - run: Rscript --vanilla .github/ci/run.R restore
+      - run: Rscript --vanilla .github/ci/run.R check
+      - run: Rscript --vanilla .github/ci/run.R site
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    needs: linux
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

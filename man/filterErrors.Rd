@@ -26,7 +26,7 @@ results = run(
     if(runif(1) > .5) stop("Some error")
     x
   },
-  PARAMS = lapply(1:5, list),
+  PARAMS = lapply(1:2, list),
   silent = TRUE
 )
 

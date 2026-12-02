@@ -3,8 +3,7 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/caravagn/easypar/workflows/R-CMD-check/badge.svg)](https://github.com/caravagn/easypar/actions)
-[![R-CMD-check](https://github.com/caravagn/easypar/workflows/pkgdown/badge.svg)](https://github.com/caravagn/easypar/actions)
+[![Package CI · pkgdown and R CMD check](https://github.com/caravagnalab/easypar/actions/workflows/package-ci.yaml/badge.svg)](https://github.com/caravagnalab/easypar/actions/workflows/package-ci.yaml)
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->

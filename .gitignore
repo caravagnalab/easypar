@@ -25,3 +25,6 @@ docs
 inst/doc
 /doc/
 /Meta/
+/_site/
+/.ci-library/
+/_ci-check/
